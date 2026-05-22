@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   try {
     const { name, email, phone, message }: FormData = await req.json();
 
-    // 1. Notify the business owner
+
     await client.messages.create({
       from: process.env.TWILIO_WHATSAPP_FROM!,
       to: process.env.OWNER_WHATSAPP!,
